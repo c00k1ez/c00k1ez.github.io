@@ -1,0 +1,162 @@
+---
+---
+
+@charset "utf-8";
+
+/*
+  Custom skin: minimalist academic style, inspired by
+  https://github.com/vorushin/vorushin.github.io
+
+  We intentionally skip importing one of the built-in
+  "minimal-mistakes/skins/*" partials and set the theme's own Sass
+  variables (they're all !default) before pulling in "minimal-mistakes"
+  itself, so these values win.
+*/
+
+$serif: 'Iowan Old Style', 'Iowan Old Style BT', Georgia, serif;
+$sans-serif: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$sans-serif-narrow: $sans-serif;
+$monospace: 'Roboto Mono', 'Fira Code', Menlo, Consolas, monospace;
+
+$global-font-family: $serif;
+$header-font-family: $serif;
+$caption-font-family: $sans-serif;
+
+$background-color: #fff;
+$text-color: #1a1a1a;
+$muted-text-color: #666;
+$border-color: #e5e5e5;
+$code-background-color: #f5f5f5;
+
+$primary-color: #0d9488;
+$link-color: $text-color;
+$link-color-hover: mix(#000, $link-color, 25%);
+$link-color-visited: $text-color;
+$masthead-link-color: $text-color;
+$masthead-link-color-hover: $primary-color;
+
+$box-shadow: none;
+$max-width: 60rem;
+
+/* Light, muted syntax highlighting instead of the default dark base16 theme */
+$base00: $code-background-color;
+$base01: #ececec;
+$base02: $border-color;
+$base03: $muted-text-color;
+$base04: #4d4d4d;
+$base05: $text-color;
+$base06: $text-color;
+$base07: #ffffff;
+$base08: #c0341d;
+$base09: #a86a02;
+$base0a: #b58900;
+$base0b: #4a8a0e;
+$base0c: #159393;
+$base0d: #3060ad;
+$base0e: #5c21a5;
+$base0f: #9c621f;
+
+@import "minimal-mistakes";
+
+/* ---------------------------------------------------------------
+   Typography & flat, bordered look
+   --------------------------------------------------------------- */
+
+body {
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+a {
+  text-underline-offset: 2px;
+}
+
+.page__content {
+  a:not(.btn) {
+    text-decoration: underline;
+    text-decoration-color: $border-color;
+  }
+
+  :not(pre)>code {
+    border: 1px solid $border-color;
+  }
+
+  div.highlighter-rouge,
+  figure.highlight,
+  pre {
+    border: 1px solid $border-color;
+  }
+
+  blockquote {
+    font-style: italic;
+    color: $muted-text-color;
+  }
+}
+
+/* Drop the "Updated: ..." meta footer and the post-level Previous/Next
+   nav — kept minimal on purpose. (Doesn't touch the blog-listing
+   pagination on the homepage, which reuses the same .pagination class.) */
+.page__meta {
+  display: none;
+}
+
+nav.pagination[aria-label="Post pagination"] {
+  display: none;
+}
+
+/* ---------------------------------------------------------------
+   Table of contents: left margin instead of right sidebar, and a
+   flatter look (no colored header bar, no box shadow/border)
+   --------------------------------------------------------------- */
+
+.toc {
+  background-color: transparent;
+  border: none;
+
+  .nav__title {
+    display: none;
+  }
+}
+
+.toc__menu a {
+  font-weight: normal;
+  border-bottom: none;
+}
+
+.sidebar__right {
+  @include breakpoint($large) {
+    inset-inline-end: auto;
+    inset-inline-start: 0;
+    margin-inline-end: 0;
+    margin-inline-start: -1 * $right-sidebar-width-narrow;
+    padding-inline-start: 0;
+    padding-inline-end: 1em;
+
+    &.sticky {
+      float: inline-start;
+    }
+  }
+
+  @include breakpoint($x-large) {
+    margin-inline-start: -1 * $right-sidebar-width;
+  }
+}
+
+.page {
+  @include breakpoint($large) {
+    float: inline-start;
+  }
+}
+
+/* Only reserve the left gutter on pages that actually render a TOC —
+   otherwise plain pages/posts get needlessly shoved to the right. */
+.page:has(> .page__inner-wrap .sidebar__right) {
+  @include breakpoint($large) {
+    padding-inline-start: $right-sidebar-width-narrow;
+    padding-inline-end: 0;
+  }
+
+  @include breakpoint($x-large) {
+    padding-inline-start: $right-sidebar-width;
+  }
+}

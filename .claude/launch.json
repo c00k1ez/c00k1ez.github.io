@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "jekyll",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "export PATH=\"$HOME/.rbenv/versions/3.4.10/bin:$PATH\"; export LANG=en_US.UTF-8; export LC_ALL=en_US.UTF-8; bundle exec jekyll serve --livereload --port 4000"
+      ],
+      "port": 4000
+    }
+  ]
+}
